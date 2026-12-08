@@ -1,7 +1,7 @@
 # Module 5: SQL and databases
 
 **Learner handout · 3 lessons, before Django · NB News course**  
-Shaji Creative Labs, Coding for Future program
+Shaji Creative Labs, Coding for Future program · written by Claude from the course materials
 
 So far the NB News stories live in a JavaScript array (module 3) and a file the Python news desk rewrites (module 4). Real websites keep their data in a **database**. This module is a heads-up on databases and **SQL**, the language used to talk to them, so that Django's models, migrations and admin in module 6 make sense.
 

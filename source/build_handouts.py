@@ -42,7 +42,7 @@ for md_file in sorted(SRC.glob("module-*.md")):
     html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{md_file.stem}</title><style>{CSS}</style></head>
 <body><header><img src="data:image/png;base64,{wordmark}" alt="Shaji Creative Labs"><span>NB News course · Learner handout</span></header>
 {body}
-<div class="foot"><img src="data:image/png;base64,{logo}" alt=""><span>Course and examples by Shaji Creative Labs for the Coding for Future program. Organised with help from Claude, an AI assistant. github.com/ShajiHub/news-channel</span></div>
+<div class="foot"><img src="data:image/png;base64,{logo}" alt=""><span>NB News course by Shaji Creative Labs for the Coding for Future program; code examples from its class files. Handout written by Claude, an AI assistant. github.com/ShajiHub/news-channel</span></div>
 </body></html>"""
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
         f.write(html)

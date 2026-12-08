@@ -1,7 +1,7 @@
 # Module 3: Forms and JavaScript
 
 **Learner handout · Days 12 to 16 · NB News course**  
-Shaji Creative Labs, Coding for Future program
+Shaji Creative Labs, Coding for Future program · written by Claude from the course materials
 
 JavaScript adds behaviour to the page. By the end of this module NB News greets the visitor, builds its news cards from data, remembers a dark theme, opens a login modal and checks the sign-up form while you type.
 

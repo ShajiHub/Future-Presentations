@@ -1,7 +1,7 @@
 # Module 4: Python
 
 **Learner handout · Days 17 to 20 · NB News course**  
-Shaji Creative Labs, Coding for Future program
+Shaji Creative Labs, Coding for Future program · written by Claude from the course materials
 
 Python runs on your computer instead of in the browser. In this module you learn the basics and write two programs for NB News: a readers' poll, and a news desk that adds stories to the website.
 

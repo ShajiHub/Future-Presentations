@@ -1,7 +1,7 @@
 # Module 6: Django (or Flask)
 
 **Learner handout · 5 lessons · NB News course**  
-Shaji Creative Labs, Coding for Future program
+Shaji Creative Labs, Coding for Future program · written by Claude from the course materials
 
 In this module NB News becomes a real web application. Python serves the pages, stories come from a database, the contact form saves messages, and visitors can sign up and log in.
 

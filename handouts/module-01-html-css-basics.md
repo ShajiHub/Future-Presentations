@@ -1,7 +1,7 @@
 # Module 1: HTML and CSS basics
 
 **Learner handout · Days 1 to 4 · NB News course**  
-Shaji Creative Labs, Coding for Future program
+Shaji Creative Labs, Coding for Future program · written by Claude from the course materials
 
 By the end of this module you can write an HTML page from scratch, style it with an external CSS file, and you have started the NB News home page.
 

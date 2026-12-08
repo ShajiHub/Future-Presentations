@@ -1,7 +1,7 @@
 # Module 2: Layout, Bootstrap and multi-page sites
 
 **Learner handout · Days 5 to 11 · NB News course**  
-Shaji Creative Labs, Coding for Future program
+Shaji Creative Labs, Coding for Future program · written by Claude from the course materials
 
 By the end of this module NB News is a multi-page website that works on a phone and a laptop: home, weather, gallery, contact and sign-up pages linked by one navigation bar.
 

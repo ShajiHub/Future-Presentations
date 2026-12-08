@@ -29,6 +29,15 @@ npm run build
 
 You can also edit a `.pptx` directly in PowerPoint; just remember that rebuilding overwrites it. The handout PDFs are made from the Markdown files with `python3 build_handouts.py <repository folder> assets` (needs Google Chrome and `pip install markdown`).
 
-## Credits
+## Who made what
 
-Course content, class examples and the NB News project by **Shaji Creative Labs** for the Coding for Future program. Claude (an AI assistant from Anthropic) helped organise the material into these slides and handouts.
+| Part | Made by |
+|---|---|
+| The NB News course: the modules, the order of the days, the project brief and the NB News website | **Shaji Creative Labs**, from teaching several cohorts. The lessons in [news-channel/curriculum](https://github.com/ShajiHub/news-channel/tree/main/curriculum) were organised from these class materials with help from Claude. |
+| Code examples on the slides and in the handouts | **Shaji Creative Labs' class files** and the NB News site code in [news-channel](https://github.com/ShajiHub/news-channel) (each slide names the file it comes from). Some are shortened to fit a slide. |
+| Slide text, speaker notes and slide design | **Claude** (an AI assistant from Anthropic), following the curriculum lessons |
+| Handouts: explanations, common mistakes, exercises, answers and self-check lists | **Claude**. Some exercises reuse practice tasks from the curriculum and the Practice Test document. |
+| Module 5, SQL and databases: its lessons, the practice database `nbnews.sql` and `try_sql.py` | **Claude**, new for this course and built on the NB News stories and contact form |
+| Colours, logos and the Shaji Creative Labs name | **Shaji Creative Labs** brand |
+
+Everything written by Claude was checked against the class files, and the SQL examples and Python script were run to test them. Review it as you would any teaching material before using it in class.

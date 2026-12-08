@@ -240,13 +240,13 @@ function buildDeck(mod) {
     s.addImage({ path: A("logo-dark.jpg"), x: 0.8, y: 1.2, w: 4.9, h: 4.9, altText: "Shaji Creative Labs logo" });
     s.addText("Keep building NB News", { x: 6.3, y: 1.5, w: 6.4, h: 0.9, fontSize: 36, bold: true, color: B.cream, margin: 0, isTextBox: true });
     s.addText([
-      { text: "Course and examples by Shaji Creative Labs for the Coding for Future program.", options: { breakLine: true, paraSpaceAfter: 12 } },
+      { text: "NB News course by Shaji Creative Labs for the Coding for Future program.", options: { breakLine: true, paraSpaceAfter: 12 } },
       { text: "Lessons, class files and the learner handout:", options: { breakLine: true } },
       { text: "github.com/ShajiHub/news-channel", options: { color: B.gold, bold: true, breakLine: true, paraSpaceAfter: 12 } },
       { text: "See the finished site:", options: { breakLine: true } },
       { text: "shajihub.github.io/news-channel", options: { color: B.gold, bold: true } },
     ], { x: 6.3, y: 2.6, w: 6.4, h: 3.0, fontSize: 18, color: B.sage, valign: "top", margin: 0, isTextBox: true });
-    s.addText("Slides organised with help from Claude, an AI assistant. All teaching content is Shaji Creative Labs' own.", { x: 6.3, y: 5.9, w: 6.4, h: 0.6, fontSize: 12, color: B.sage, margin: 0, isTextBox: true });
+    s.addText("Course by Shaji Creative Labs; code examples from its class files. Slide text written by Claude, an AI assistant.", { x: 6.3, y: 5.9, w: 6.4, h: 0.6, fontSize: 12, color: B.sage, margin: 0, isTextBox: true });
   }
 
   const file = path.join(OUT, `module-${String(mod.num).padStart(2, "0")}-${mod.slug.replace(/^module-\d+-/, "")}.pptx`);
