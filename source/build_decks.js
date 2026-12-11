@@ -13,7 +13,7 @@ const A = (f) => path.join(__dirname, "assets", f);
 // Shaji Creative Labs brand
 const B = {
   forest: "00452B", botanical: "1C4528", leaf: "4B8B45", sage: "B8CDB9",
-  gold: "BD9028", cream: "F8F1E9", emerald: "063F2E", white: "FFFFFF", mist: "EDF2EC",
+  gold: "BD9028", lightLeaf: "8CC152", vine: "6B4F2A", cream: "F8F1E9", emerald: "063F2E", white: "FFFFFF", mist: "EDF2EC",
 };
 const THEME = {
   name: "Shaji Creative Labs", headFontFace: "Calibri", bodyFontFace: "Calibri",
@@ -49,6 +49,18 @@ function bulletRuns(items, base, codeColor, gap = 10) {
 }
 const shadow = () => ({ type: "outer", color: "000000", opacity: 0.12, blur: 8, offset: 2, angle: 90 });
 
+// The logo's circuit lines: thin sage traces that end in a dot
+function circuit(pres, s, x, y, w, color, flip = false) {
+  const lens = [w, w * 0.62, w * 0.85, w * 0.45];
+  lens.forEach((len, i) => {
+    const ly = y + i * 0.22;
+    const lx = flip ? x + (w - len) : x;
+    s.addShape(pres.shapes.LINE, { x: lx, y: ly, w: len, h: 0, line: { color, width: 1.25 }, objectName: `circuit line ${i + 1}` });
+    const dx = flip ? lx - 0.06 : lx + len - 0.06;
+    s.addShape(pres.shapes.OVAL, { x: dx, y: ly - 0.06, w: 0.12, h: 0.12, fill: { color }, line: { color, width: 0 }, objectName: `circuit dot ${i + 1}` });
+  });
+}
+
 function buildDeck(mod) {
   const pres = new pptxgen();
   pres.layout = "LAYOUT_WIDE";
@@ -67,7 +79,7 @@ function buildDeck(mod) {
   pres.defineSlideMaster({
     title: "Section", background: { color: B.emerald },
     objects: [
-      { image: { path: A("logo-dark.jpg"), x: 8.55, y: 1.35, w: 4.4, h: 4.4, altText: "Shaji Creative Labs logo" } },
+      { image: { path: A("logo-dark-fade.png"), x: 8.55, y: 1.35, w: 4.4, h: 4.4, altText: "Shaji Creative Labs logo" } },
       { placeholder: { options: { name: "label", type: "body", x: 0.8, y: 1.9, w: 7.4, h: 0.6, fontSize: 18, bold: true, color: B.gold, charSpacing: 4, margin: 0, valign: "bottom", align: "left" }, text: "" } },
       { placeholder: { options: { name: "title", type: "title", x: 0.8, y: 2.6, w: 7.4, h: 1.9, fontSize: 40, bold: true, color: B.cream, margin: 0, valign: "top", align: "left" }, text: "" } },
       { placeholder: { options: { name: "sub", type: "body", x: 0.8, y: 4.6, w: 7.2, h: 1.2, fontSize: 18, color: B.sage, margin: 0, valign: "top", align: "left" }, text: "" } },
@@ -92,11 +104,12 @@ function buildDeck(mod) {
   // ── Title slide
   {
     const s = add("Dark");
-    s.addImage({ path: A("logo-dark.jpg"), x: 0.55, y: 0.9, w: 5.7, h: 5.7, altText: "Shaji Creative Labs logo" });
+    s.addImage({ path: A("logo-dark-fade.png"), x: 0.55, y: 0.9, w: 5.7, h: 5.7, altText: "Shaji Creative Labs logo" });
     s.addText(`MODULE ${mod.num}`, { x: 6.8, y: 1.3, w: 6, h: 0.5, fontSize: 18, bold: true, color: B.gold, charSpacing: 6, margin: 0, isTextBox: true });
     s.addText(mod.title, { x: 6.8, y: 1.85, w: 6.1, h: 1.9, fontSize: 44, bold: true, color: B.cream, margin: 0, valign: "top", fit: "none", isTextBox: true });
     s.addText(mod.days, { x: 6.8, y: 3.8, w: 6, h: 0.45, fontSize: 18, color: B.sage, margin: 0, isTextBox: true });
     s.addText(mod.tagline, { x: 6.8, y: 4.35, w: 5.9, h: 1.2, fontSize: 18, color: B.cream, margin: 0, valign: "top", isTextBox: true });
+    circuit(pres, s, 9.6, 0.45, 3.1, "2E6B4A", true);
     s.addText("Shaji Creative Labs  ·  Coding for Future program", { x: 6.8, y: 6.1, w: 6, h: 0.4, fontSize: 14, color: B.gold, margin: 0, isTextBox: true });
     s.addNotes(`Module ${mod.num}: ${mod.title}. ${mod.tagline}. Every lesson adds a piece to NB News, the course's news channel website.`);
   }
@@ -134,6 +147,7 @@ function buildDeck(mod) {
     if (sl.type !== "section" && sl.type !== "recap") s.addText(sl.title, { placeholder: "title" });
 
     if (sl.type === "section") {
+      circuit(pres, s, 0.8, 6.2, 3.4, "2E6B4A");
       s.addText(sl.label.toUpperCase(), { placeholder: "label" });
       s.addText(sl.title, { placeholder: "title" });
       s.addText(sl.sub, { placeholder: "sub" });
@@ -155,7 +169,7 @@ function buildDeck(mod) {
       sl.cards.forEach(([h, t], i) => {
         const x = 0.6 + i * (w + gap), y = 1.75;
         s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h: 4.3, fill: { color: B.white }, rectRadius: 0.12, line: { color: B.sage, width: 0.75 }, shadow: shadow(), objectName: `card ${i + 1}` });
-        s.addShape(pres.shapes.OVAL, { x: x + 0.35, y: y + 0.4, w: 0.8, h: 0.8, fill: { color: B.forest }, objectName: `badge ${i + 1}` });
+        s.addShape(pres.shapes.OVAL, { x: x + 0.35, y: y + 0.4, w: 0.8, h: 0.8, fill: { color: B.forest }, line: { color: B.lightLeaf, width: 2 }, objectName: `badge ${i + 1}` });
         s.addText(String(i + 1), { x: x + 0.35, y: y + 0.4, w: 0.8, h: 0.8, fontSize: 24, bold: true, color: B.cream, align: "center", valign: "middle", margin: 0, isTextBox: true });
         s.addText(runs(h, { fontSize: 22, bold: true, color: B.forest }, B.forest), { x: x + 0.35, y: y + 1.45, w: w - 0.7, h: 0.9, valign: "top", margin: 0, isTextBox: true });
         s.addText(runs(t, { fontSize: 16, color: B.botanical }, B.forest), { x: x + 0.35, y: y + 2.4, w: w - 0.7, h: 1.75, valign: "top", margin: 0, isTextBox: true });
@@ -199,7 +213,7 @@ function buildDeck(mod) {
       const n = items.length;
       const rowH = Math.min(0.95, 4.9 / n);
       if (sl.type === "build") {
-        s.addShape(pres.shapes.LINE, { x: 0.6 + 0.3, y: 1.75 + rowH / 2, w: 0, h: rowH * (n - 1), line: { color: B.sage, width: 3 }, objectName: "timeline" });
+        s.addShape(pres.shapes.LINE, { x: 0.6 + 0.3, y: 1.75 + rowH / 2, w: 0, h: rowH * (n - 1), line: { color: B.leaf, width: 3 }, objectName: "timeline" });
       }
       items.forEach((t, i) => {
         const y = 1.65 + i * rowH;
@@ -218,7 +232,8 @@ function buildDeck(mod) {
     }
 
     if (sl.type === "recap") {
-      s.addText(sl.title, { x: 0.8, y: 0.55, w: 11.7, h: 0.9, fontSize: 36, bold: true, color: B.cream, margin: 0, isTextBox: true });
+      circuit(pres, s, 9.3, 0.6, 3.4, "2E6B4A", true);
+      s.addText(sl.title, { x: 0.8, y: 0.55, w: 8.3, h: 0.9, fontSize: 36, bold: true, color: B.cream, margin: 0, isTextBox: true });
       const w = 5.75;
       sl.items.forEach((t, i) => {
         const x = 0.8 + (i % 2) * (w + 0.3), y = 1.75 + Math.floor(i / 2) * 1.85;
@@ -237,7 +252,8 @@ function buildDeck(mod) {
   section = "Credits"; sec(section);
   {
     const s = add("Dark");
-    s.addImage({ path: A("logo-dark.jpg"), x: 0.8, y: 1.2, w: 4.9, h: 4.9, altText: "Shaji Creative Labs logo" });
+    s.addImage({ path: A("logo-dark-fade.png"), x: 0.8, y: 1.2, w: 4.9, h: 4.9, altText: "Shaji Creative Labs logo" });
+    circuit(pres, s, 9.3, 0.55, 3.4, "2E6B4A", true);
     s.addText("Keep building NB News", { x: 6.3, y: 1.5, w: 6.4, h: 0.9, fontSize: 36, bold: true, color: B.cream, margin: 0, isTextBox: true });
     s.addText([
       { text: "NB News course by Shaji Creative Labs for the Coding for Future program.", options: { breakLine: true, paraSpaceAfter: 12 } },
